@@ -100,6 +100,19 @@ class SiteTests(unittest.TestCase):
             self.assertEqual(source.count(marker), 1)
         self.assertLess(source.index("<!-- GENERATED PROJECT INDEX START -->"), source.index("<!-- GENERATED PROJECT INDEX END -->"))
 
+    def test_home_links_to_published_notes(self):
+        links = {attrs.get("href") for tag, attrs in Document(PAGES[0]).elements if tag == "a"}
+        self.assertIn("https://4137314.github.io/cerebro/", links)
+
+    def test_robots_and_sitemaps_for_crawlers(self):
+        robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+        self.assertIn("Sitemap: https://4137314.github.io/sitemap.xml", robots)
+        self.assertIn("Sitemap: https://4137314.github.io/cerebro/sitemap.xml", robots)
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        for path in ["", "portfolio/"] + [f"projects/{p.parent.name}/" for p in sorted((ROOT / "projects").glob("*/index.html"))]:
+            with self.subTest(path=path):
+                self.assertIn(f"<loc>https://4137314.github.io/{path}</loc>", sitemap)
+
 
 if __name__ == "__main__":
     unittest.main()
