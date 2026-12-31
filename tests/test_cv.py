@@ -23,7 +23,8 @@ class CVTests(unittest.TestCase):
         text = re.sub(r"\s+", " ", text)
         for expected in ("Mattia Fait", "Linux Systems", "freelance contracts",
                          "BSc in progress", "Selected systems projects", "Languages",
-                         "https://github.com/4137314/nixos-config"):
+                         "https://github.com/4137314/nixos-config",
+                         "https://github.com/4137314/nixos-fleet"):
             with self.subTest(expected=expected):
                 self.assertIn(expected, text)
         self.assertNotIn("\ufffd", text)
