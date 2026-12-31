@@ -45,7 +45,7 @@ Project descriptions should point to source code and distinguish implementation,
 
 ## Single-page CV
 
-`asset/cv/main.tex` is the XeLaTeX entry point for the English, one-page A4 CV aimed at scoped freelance Linux systems and automation contracts. It uses 11 pt text, a single-column layout, selectable text, and two selected independent systems projects. Keep the BSc explicitly in progress; do not imply client infrastructure experience, an active VAT registration, or unrestricted availability without confirmation.
+`asset/cv/main.tex` is the XeLaTeX entry point for the English, one-page A4 CV aimed at scoped freelance Linux systems and automation contracts. It uses 11 pt text, a single-column layout, selectable text, and one selected independent systems project. Keep the BSc explicitly in progress; do not imply client infrastructure experience, an active VAT registration, or unrestricted availability without confirmation.
 
 Build from `asset/cv/` with `xelatex -interaction=nonstopmode -halt-on-error main.tex` (twice for stable links), then copy `main.pdf` to `cv_mattia_fait.pdf`. Required packages include `fontspec`, Latin Modern fonts, `geometry`, `titlesec`, `enumitem`, `tabularx`, and `hyperref`. Keep intermediate files outside the repository using `-output-directory` when building locally.
 
